@@ -12,6 +12,8 @@
   border: 1px solid var(--glass-border);
   position: relative;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .invoice-preview::before {
@@ -76,6 +78,8 @@
   box-shadow: var(--shadow-lg);
   position: relative;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .preview-container::before {
@@ -175,10 +179,12 @@
 .preview-items {
   margin-bottom: 2rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .preview-items table {
   width: 100%;
+  min-width: 600px; /* ensures scroll works on small screens */
   border-collapse: collapse;
   border-radius: 12px;
   overflow: hidden;
@@ -196,6 +202,7 @@
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .preview-items td {
@@ -204,6 +211,7 @@
   color: #333;
   font-size: 0.9rem;
   transition: background-color 0.3s ease;
+  white-space: nowrap;
 }
 
 .preview-items tr:hover td {
@@ -295,21 +303,17 @@
 }
 
 /* Print Styles */
-
-
-
-/* Print Styles */
 @media print {
   @page {
     size: A4;
     margin: 0.5cm;
   }
-  
+
   body {
     background-color: white !important;
     color: black !important;
   }
-  
+
   .app-header,
   .app-footer,
   .preview-actions,
@@ -317,12 +321,12 @@
   button {
     display: none !important;
   }
-  
+
   .main-container {
     padding: 0 !important;
     margin: 0 !important;
   }
-  
+
   .invoice-preview {
     box-shadow: none !important;
     max-width: 100% !important;
@@ -331,7 +335,7 @@
     background: white !important;
     border: none !important;
   }
-  
+
   .preview-container {
     padding: 0.5cm !important;
     border-radius: 0 !important;
@@ -340,7 +344,7 @@
     background: white !important;
     box-shadow: none !important;
   }
-  
+
   .preview-header,
   .preview-client-info,
   .preview-items,
@@ -348,34 +352,34 @@
   .preview-footer {
     page-break-inside: avoid;
   }
-  
+
   .preview-items table {
     page-break-inside: auto;
   }
-  
+
   .preview-items tr {
     page-break-inside: avoid;
     page-break-after: auto;
   }
-  
+
   .preview-items th {
     background-color: #f0f0f0 !important;
     color: black !important;
   }
-  
+
   .preview-summary {
     width: 100% !important;
   }
-  
+
   .summary-row.total {
     border-top-color: black !important;
     color: black !important;
   }
-  
+
   .preview-footer {
     border-top-color: black !important;
   }
-  
+
   .company-info h2,
   .invoice-info h1,
   .preview-client-info h3 {
@@ -384,7 +388,6 @@
     -webkit-background-clip: unset !important;
     background-clip: unset !important;
   }
-  
 }
 
 /* Mobile Responsive Adjustments */
@@ -394,49 +397,58 @@
     margin: 0.5rem;
     border-radius: 16px;
   }
-  
+
+  .preview-container {
+    padding: 1rem;
+  }
+
   .preview-header {
     flex-direction: column;
     gap: 1.5rem;
     text-align: center;
   }
-  
+
   .invoice-info {
     text-align: center;
     width: 100%;
     padding: 1rem;
   }
-  
+
   .preview-summary {
     width: 100%;
     margin-left: 0;
   }
-  
+
   .preview-actions {
     flex-direction: column;
     gap: 0.75rem;
   }
-  
+
   .preview-actions button {
     width: 100%;
     min-width: auto;
   }
-  
+
   .company-logo img {
     max-height: 60px;
     max-width: 150px;
   }
-  
+
   .preview-items {
     margin: 0 -1rem;
+    overflow-x: auto;
   }
-  
+
+  .preview-items table {
+    min-width: 500px;
+  }
+
   .preview-items th,
   .preview-items td {
     padding: 0.75rem 0.5rem;
     font-size: 0.85rem;
   }
-  
+
   .summary-row {
     font-size: 0.95rem;
   }
@@ -448,34 +460,38 @@
     margin: 0.25rem;
     border-radius: 12px;
   }
-  
+
   .preview-container {
     padding: 1rem;
   }
-  
+
   .company-info h2 {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
-  
+
   .invoice-info h1 {
     font-size: clamp(1.25rem, 6vw, 1.75rem);
   }
-  
+
   .preview-client-info,
   .preview-summary {
     padding: 1rem;
   }
-  
+
+  .preview-items table {
+    min-width: 400px;
+  }
+
   .preview-items th,
   .preview-items td {
     padding: 0.5rem 0.25rem;
     font-size: 0.8rem;
   }
-  
+
   .summary-row {
     font-size: 0.9rem;
   }
-  
+
   .company-logo img {
     max-height: 50px;
     max-width: 120px;
@@ -483,21 +499,24 @@
 }
 
 @media (max-width: 360px) {
+  .preview-items table {
+    min-width: 350px;
+  }
+
   .preview-items th,
   .preview-items td {
     padding: 0.4rem 0.2rem;
     font-size: 0.75rem;
   }
-  
+
   .invoice-info h1 {
     font-size: clamp(1rem, 6vw, 1.5rem);
   }
-  
+
   .company-info h2 {
     font-size: clamp(1rem, 5vw, 1.25rem);
   }
 }
-
 
 @media screen {
   #invoice-to-print {
